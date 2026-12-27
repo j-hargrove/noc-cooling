@@ -17,7 +17,7 @@ export interface LayoutMessage {
   reason: string;
 }
 
-const PRODUCTION_HOST = 'https://jonathanhargrove.com';
+const PRODUCTION_HOSTS = ['https://jonathanhargrove.com', 'https://www.jonathanhargrove.com'];
 
 /**
  * Hosts allowed to receive the feed: the case-study site, and localhost on
@@ -25,7 +25,7 @@ const PRODUCTION_HOST = 'https://jonathanhargrove.com';
  * exactly as the browser reports it.
  */
 export function isAllowedHostOrigin(origin: string): boolean {
-  if (origin === PRODUCTION_HOST) return true;
+  if (PRODUCTION_HOSTS.includes(origin)) return true;
   try {
     const url = new URL(origin);
     return (url.protocol === 'http:' || url.protocol === 'https:') && url.hostname === 'localhost' && url.origin === origin;
