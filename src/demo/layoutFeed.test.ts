@@ -16,6 +16,7 @@ function base(seed = 1): SimState {
 describe('layout feed: allowed hosts', () => {
   it('allows the case-study site and localhost on any port', () => {
     expect(isAllowedHostOrigin('https://jonathanhargrove.com')).toBe(true);
+    expect(isAllowedHostOrigin('https://www.jonathanhargrove.com')).toBe(true);
     expect(isAllowedHostOrigin('http://localhost:5173')).toBe(true);
     expect(isAllowedHostOrigin('http://localhost')).toBe(true);
     expect(isAllowedHostOrigin('https://localhost:8443')).toBe(true);
@@ -24,7 +25,8 @@ describe('layout feed: allowed hosts', () => {
   it('refuses everything else, including lookalikes', () => {
     for (const o of [
       'http://jonathanhargrove.com',
-      'https://www.jonathanhargrove.com',
+      'http://www.jonathanhargrove.com',
+      'https://blog.jonathanhargrove.com',
       'https://jonathanhargrove.com.evil.example',
       'https://evil.example',
       'https://localhost.evil.example',
